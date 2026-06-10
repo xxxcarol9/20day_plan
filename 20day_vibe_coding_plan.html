@@ -1,0 +1,325 @@
+
+<style>
+* { box-sizing: border-box; }
+.wrap { padding: 1.5rem 0; font-family: var(--font-sans); }
+
+.stack-header { margin-bottom: 1.5rem; }
+.stack-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 10px; }
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tool-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 10px 12px; }
+.tool-icon { font-size: 18px; margin-bottom: 4px; }
+.tool-name { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.tool-role { font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; }
+
+.flow-row { display: flex; align-items: center; gap: 6px; margin: 14px 0 20px; flex-wrap: wrap; }
+.flow-pill { font-size: 11px; padding: 4px 10px; border-radius: 12px; background: var(--color-background-secondary); color: var(--color-text-primary); border: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+.flow-arr { font-size: 11px; color: var(--color-text-tertiary); }
+
+.phase-block { margin-bottom: 20px; }
+.phase-label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
+.phase-desc { font-size: 12px; color: var(--color-text-secondary); }
+
+.days-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.day-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 10px 12px; }
+.day-top { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.day-num { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
+.day-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); line-height: 1.3; }
+.day-body { font-size: 11px; color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 6px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 10px; padding: 1px 7px; border-radius: 8px; background: var(--color-background-secondary); color: var(--color-text-secondary); border: 0.5px solid var(--color-border-tertiary); }
+.tag.ai { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+.tag.build { background: #E1F5EE; color: #085041; border-color: #9FE1CB; }
+.tag.design { background: #FAEEDA; color: #633806; border-color: #FAC775; }
+.tag.db { background: #E6F1FB; color: #0C447C; border-color: #85B7EB; }
+.tag.expo { background: #FBEAF0; color: #72243E; border-color: #ED93B1; }
+
+.deliverable { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; background: #EAF3DE; border-radius: var(--border-radius-md); }
+.deliverable i { color: #3B6D11; font-size: 13px; }
+.deliverable span { font-size: 11px; color: #27500A; font-weight: 500; }
+
+.tips-section { margin-top: 20px; }
+.tips-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; }
+.tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.tip { border-left: 2px solid #7F77DD; padding: 8px 10px; background: var(--color-background-secondary); border-radius: 0; }
+.tip-t { font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.tip-b { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 18px 0; }
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">零代码基础 20 天 Vibe Coding 开发 PetWorld App 完整计划</h2>
+
+<div class="stack-header">
+  <p class="stack-title">工具栈 — 你的 AI 全家桶</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🤖</div>
+      <div class="tool-name">Claude</div>
+      <div class="tool-role">规划需求、写 prompt、解释报错、复盘</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">⚡</div>
+      <div class="tool-name">Cursor</div>
+      <div class="tool-role">主力 AI 编辑器，对话写代码、改 bug</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🎨</div>
+      <div class="tool-name">v0.dev</div>
+      <div class="tool-role">自然语言生成 UI 组件，复制进项目</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🗄️</div>
+      <div class="tool-name">Supabase</div>
+      <div class="tool-role">零代码后端：数据库 + 用户登录</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📱</div>
+      <div class="tool-name">Expo</div>
+      <div class="tool-role">一套代码同时跑 iOS + Android</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🔗</div>
+      <div class="tool-name">Anthropic API</div>
+      <div class="tool-role">给 App 接入 AI 对话 + 百科问答</div>
+    </div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-pill">Claude 规划需求</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-pill">v0 生成 UI</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-pill">Cursor 写逻辑</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-pill">Supabase 存数据</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-pill">Expo 真机测试</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="phase-block">
+  <div class="phase-label">
+    <span class="phase-badge" style="background:#EEEDFE;color:#3C3489;">第一阶段 · Day 1–4</span>
+    <span class="phase-desc">准备 & 设计 — 不写代码，先把想法变成清晰蓝图</span>
+  </div>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#EEEDFE;color:#3C3489;">Day 1</span>
+        <span class="day-title">用 Claude 写出 MVP 版 PRD</span>
+      </div>
+      <div class="day-body">把所有灵感描述给 Claude，让它帮你整理产品需求文档，确定 MVP 只做 3–5 个核心功能，写好用户故事和数据模型草稿。</div>
+      <div class="tag-row"><span class="tag ai">Claude</span><span class="tag">Notion 存档</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#EEEDFE;color:#3C3489;">Day 2</span>
+        <span class="day-title">v0.dev 生成全部页面 UI</span>
+      </div>
+      <div class="day-body">用自然语言描述每个页面："帮我设计宠物 App 首页，底部导航，展示宠物头像卡片"。目标产出：主页、档案页、AI 对话页、地图页的设计稿。</div>
+      <div class="tag-row"><span class="tag design">v0.dev</span><span class="tag ai">Claude 提供 prompt</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#EEEDFE;color:#3C3489;">Day 3</span>
+        <span class="day-title">搭建开发环境</span>
+      </div>
+      <div class="day-body">安装 Cursor，在 Cursor 里对话初始化 Expo 项目，注册 Supabase 建好用户表和宠物表。遇到任何报错截图给 Claude 问。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag db">Supabase</span><span class="tag expo">Expo</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#EEEDFE;color:#3C3489;">Day 4</span>
+        <span class="day-title">搭好 App 骨架 + 5 个底部 Tab</span>
+      </div>
+      <div class="day-body">Cursor 对话搭建导航框架，把 v0 生成的 UI 代码复制进来。今天目标：手机上跑起来，能切换页面，能看到真实界面。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag design">v0 UI 代码</span><span class="tag expo">Expo Go 真机</span></div>
+    </div>
+  </div>
+  <div class="deliverable"><i class="ti ti-circle-check"></i><span>交付：App 骨架跑通，所有页面 UI 可预览</span></div>
+</div>
+
+<hr class="divider">
+
+<div class="phase-block">
+  <div class="phase-label">
+    <span class="phase-badge" style="background:#E1F5EE;color:#085041;">第二阶段 · Day 5–10</span>
+    <span class="phase-desc">核心功能 — 打通数据流和 AI 对话，这是 App 的灵魂</span>
+  </div>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E1F5EE;color:#085041;">Day 5</span>
+        <span class="day-title">用户登录 + 宠物档案</span>
+      </div>
+      <div class="day-body">Cursor 接入 Supabase Auth，实现邮箱/手机号注册登录。添加宠物页支持填写名字、品种、生日、上传头像，数据存入 Supabase。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag db">Supabase Auth</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E1F5EE;color:#085041;">Day 6–7</span>
+        <span class="day-title">AI 对话记录（最核心功能）</span>
+      </div>
+      <div class="day-body">接入 Anthropic API：用户说"刚喂了 200g 猫粮"，AI 自动识别并结构化存入数据库，同时返回自然回复。花两天打磨对话流畅感。</div>
+      <div class="tag-row"><span class="tag ai">Anthropic API</span><span class="tag build">Cursor</span><span class="tag db">Supabase 存记录</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E1F5EE;color:#085041;">Day 8</span>
+        <span class="day-title">健康数据看板可视化</span>
+      </div>
+      <div class="day-body">把 AI 对话记录的数据可视化：体重折线图、喂食饮水柱状图。用 v0 生成图表组件，Cursor 接入真实 Supabase 数据。</div>
+      <div class="tag-row"><span class="tag design">v0.dev 图表 UI</span><span class="tag build">Cursor</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E1F5EE;color:#085041;">Day 9</span>
+        <span class="day-title">健康周期提醒推送</span>
+      </div>
+      <div class="day-body">做疫苗/驱虫/洗澡/吃药提醒：用户设置日期，到期 App 推送通知。Cursor 对话接入 Expo Notifications 实现本地推送。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag expo">Expo Notifications</span></div>
+    </div>
+    <div class="day-card" style="grid-column: 1 / -1;">
+      <div class="day-top">
+        <span class="day-num" style="background:#E1F5EE;color:#085041;">Day 10</span>
+        <span class="day-title">Debug + 打磨体验，不加新功能</span>
+      </div>
+      <div class="day-body">完整测试 Day 5–9 所有功能，记录 bug 发给 Claude 分析，用 Cursor 修复。重点打磨 AI 对话的流畅感——这天只做减法和优化。</div>
+      <div class="tag-row"><span class="tag ai">Claude bug 分析</span><span class="tag build">Cursor 修复</span></div>
+    </div>
+  </div>
+  <div class="deliverable"><i class="ti ti-circle-check"></i><span>交付：注册登录 + AI 对话记录 + 健康看板全通</span></div>
+</div>
+
+<hr class="divider">
+
+<div class="phase-block">
+  <div class="phase-label">
+    <span class="phase-badge" style="background:#FAEEDA;color:#633806;">第三阶段 · Day 11–16</span>
+    <span class="phase-desc">扩展功能 — 加入地图、寻宠、百科，App 有了社交温度</span>
+  </div>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#FAEEDA;color:#854F0B;">Day 11–12</span>
+        <span class="day-title">遛宠地图 + 宠物友好地点</span>
+      </div>
+      <div class="day-body">接入 Google Maps API，显示用户附近位置，标记宠物友好场所与高风险区域。Cursor 对话集成 React Native Maps。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag db">Google Maps API</span><span class="tag db">Supabase 位置</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#FAEEDA;color:#854F0B;">Day 13</span>
+        <span class="day-title">失宠寻回功能</span>
+      </div>
+      <div class="day-body">发布寻宠信息（含照片 + 最后位置），Supabase Realtime 实时推送给附近用户，Claude Vision API 实现拍照识别比对。</div>
+      <div class="tag-row"><span class="tag ai">Claude Vision API</span><span class="tag db">Supabase Realtime</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#FAEEDA;color:#854F0B;">Day 14</span>
+        <span class="day-title">宠物百科 AI 问答</span>
+      </div>
+      <div class="day-body">AI 对话加"百科模式"：用 Claude 写专门的系统 prompt，让 AI 以宠物专家身份回答，自动区分"记录日常"还是"提问咨询"。</div>
+      <div class="tag-row"><span class="tag ai">Anthropic API</span><span class="tag ai">Claude 写系统 prompt</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#FAEEDA;color:#854F0B;">Day 15</span>
+        <span class="day-title">保质期管理 + 商城入口</span>
+      </div>
+      <div class="day-body">保质期追踪：手填产品信息，临期自动推送提醒，与商城联动一键补货。搭商城页面骨架，MVP 阶段不需要真实交易。</div>
+      <div class="tag-row"><span class="tag build">Cursor</span><span class="tag design">v0.dev 商城 UI</span></div>
+    </div>
+    <div class="day-card" style="grid-column: 1 / -1;">
+      <div class="day-top">
+        <span class="day-num" style="background:#FAEEDA;color:#854F0B;">Day 16</span>
+        <span class="day-title">全面 Bug 修复 + UI 风格统一</span>
+      </div>
+      <div class="day-body">把所有页面字体、颜色、间距统一。邀请朋友试用，收集反馈，高优先级问题当天修完。</div>
+      <div class="tag-row"><span class="tag ai">Claude 审查一致性</span><span class="tag build">Cursor</span></div>
+    </div>
+  </div>
+  <div class="deliverable"><i class="ti ti-circle-check"></i><span>交付：完整功能 App，可供种子用户内测</span></div>
+</div>
+
+<hr class="divider">
+
+<div class="phase-block">
+  <div class="phase-label">
+    <span class="phase-badge" style="background:#E6F1FB;color:#0C447C;">第四阶段 · Day 17–20</span>
+    <span class="phase-desc">测试 & 上线 — 从内测到正式发布的最后冲刺</span>
+  </div>
+  <div class="days-grid">
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E6F1FB;color:#185FA5;">Day 17</span>
+        <span class="day-title">安全性 & 隐私合规检查</span>
+      </div>
+      <div class="day-body">让 Claude 检查：数据是否加密、API Key 是否暴露、位置权限说明是否合规。Claude 帮你起草隐私政策，Cursor 修复安全问题。</div>
+      <div class="tag-row"><span class="tag ai">Claude 安全审查</span><span class="tag build">Cursor</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E6F1FB;color:#185FA5;">Day 18</span>
+        <span class="day-title">打包 + 内测发布</span>
+      </div>
+      <div class="day-body">Cursor 对话用 EAS Build 打包。iOS 上传 TestFlight，Android 生成 APK 分享。邀请 10–20 个真实宠物主人开始内测。</div>
+      <div class="tag-row"><span class="tag expo">EAS Build</span><span class="tag build">Cursor</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E6F1FB;color:#185FA5;">Day 19</span>
+        <span class="day-title">收集反馈 + 紧急修复</span>
+      </div>
+      <div class="day-body">整理内测反馈，Claude 帮你区分"必须修"和"下版本再说"。集中修复崩溃和核心卡点，重新推送更新包。</div>
+      <div class="tag-row"><span class="tag ai">Claude 反馈分析</span><span class="tag build">Cursor 热修复</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-top">
+        <span class="day-num" style="background:#E6F1FB;color:#185FA5;">Day 20</span>
+        <span class="day-title">复盘 + 规划 v1.1</span>
+      </div>
+      <div class="day-body">和 Claude 复盘哪些功能最受欢迎，规划下版本（相亲配对、族谱、流浪救助）。准备 App Store 提交材料：截图、描述、关键词。</div>
+      <div class="tag-row"><span class="tag ai">Claude 规划</span><span class="tag design">v0.dev 截图美化</span></div>
+    </div>
+  </div>
+  <div class="deliverable"><i class="ti ti-circle-check"></i><span>最终交付：可用 MVP + 真实内测反馈 + v1.1 路线图</span></div>
+</div>
+
+<hr class="divider">
+
+<div class="tips-section">
+  <p class="tips-title">工作流心法</p>
+  <div class="tips-grid">
+    <div class="tip">
+      <div class="tip-t">Cursor 万能 prompt 公式</div>
+      <div class="tip-b">"我在做宠物 App，技术栈 Expo + Supabase。需要实现 [功能]，具体需求是 [描述]，给我完整可运行代码并解释每步做什么。"</div>
+    </div>
+    <div class="tip">
+      <div class="tip-t">遇到报错怎么办</div>
+      <div class="tip-b">截图报错 → 发给 Claude 分析原因 → 把修复方案发给 Cursor 执行。不要自己猜，让 AI 解释。</div>
+    </div>
+    <div class="tip">
+      <div class="tip-t">MVP 铁律：先做 3 个功能</div>
+      <div class="tip-b">建议 MVP 只做：① AI 对话记录 ② 宠物档案 + 健康看板 ③ 遛宠地图。其他全是 v1.1，做完一个再加一个。</div>
+    </div>
+    <div class="tip">
+      <div class="tip-t">每天收尾三件事</div>
+      <div class="tip-b">① Cursor 里说"帮我 commit 今天改动"存 GitHub ② 截图记录进展 ③ 写下明天第一件要做的事，越具体越好。</div>
+    </div>
+    <div class="tip">
+      <div class="tip-t">用 Claude 给 Cursor 写 prompt</div>
+      <div class="tip-b">遇到复杂功能，先来 Claude 说"帮我写一段给 Cursor 的 prompt 实现 X"，好的 prompt 让 Cursor 一次出对。</div>
+    </div>
+    <div class="tip">
+      <div class="tip-t">每天真机测试</div>
+      <div class="tip-b">别只看模拟器，每天用 Expo Go 扫码在真机跑一遍。键盘遮挡、触摸区域太小等问题模拟器发现不了。</div>
+    </div>
+  </div>
+</div>
+
+</div>
